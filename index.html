@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>간단한 주사위 굴리기</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>🎲 간단한 주사위</h1>
+      <p class="subtitle">버튼을 누르거나 <kbd>Space</kbd> 키를 눌러 주사위를 굴려보세요.</p>
+    </header>
+
+    <section class="controls" aria-label="주사위 설정">
+      <div class="control-group">
+        <label for="diceCount">주사위 개수</label>
+        <div class="stepper">
+          <button type="button" id="decreaseBtn" class="step-btn" aria-label="주사위 개수 줄이기">−</button>
+          <span id="diceCountValue" class="count-value">1</span>
+          <button type="button" id="increaseBtn" class="step-btn" aria-label="주사위 개수 늘리기">+</button>
+        </div>
+      </div>
+      <button type="button" id="rollBtn" class="roll-btn">주사위 굴리기</button>
+    </section>
+
+    <section class="stage" aria-live="polite" aria-label="주사위 결과">
+      <div id="diceContainer" class="dice-container"></div>
+      <div class="result-summary">
+        <span class="result-label">합계</span>
+        <strong id="totalValue" class="total-value">1</strong>
+      </div>
+    </section>
+
+    <section class="history-section" aria-label="굴림 기록">
+      <div class="history-header">
+        <h2>최근 기록 <span id="rollCountBadge" class="badge">0회</span></h2>
+        <button type="button" id="clearHistoryBtn" class="clear-btn">초기화</button>
+      </div>
+      <ul id="historyList" class="history-list">
+        <li class="history-empty">아직 주사위를 굴리지 않았습니다.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
